@@ -1,4 +1,7 @@
 {
-  "cancelledDates": [2026-12-07],
-  "customMessage": "No habrá sesión de tutoría este lunes. Retomaremos nuestro horario habitual en la fecha indicada abajo."
+  "zoomUrl": "https://us06web.zoom.us/j/88497381783",
+  "cancelledDates": [
+    "2026-12-07"
+  ],
+  "customReason": "festivo nacional"
 }
