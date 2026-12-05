@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala de Tutoría y Coworking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #007f91;
+      --primary-dark: #00505b;
+      --primary-soft: #e6f4f6;
+      --secondary: #ca6700;
+      --secondary-soft: #fff5eb;
+      --secondary-border: #f5cba0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: transparent;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 80, 91, 0.08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .badge-closed {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .badge-open {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .schedule-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .next-date-pill {
+      display: inline-block;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 24px;
+    }
+
+    .exception-banner {
+      display: none;
+      background: var(--secondary-soft);
+      border: 1px solid var(--secondary-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .exception-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exception-body {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #7c3f00;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .time-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+    }
+
+    .time-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 127, 145, 0.28);
+    }
+
+    .btn-active:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid rgba(0, 127, 145, 0.25);
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 420px) {
+      .time-value { font-size: 22px; }
+      .card { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- ESTADO: SALA ABIERTA -->
+    <div id="room-open" style="display: none;">
+      <div class="badge badge-open">
+        <span class="pulse-dot"></span> Sala abierta ahora
+      </div>
+      <h2>Tutoría y Coworking en Vivo</h2>
+      <p class="schedule-text">La sala permanecerá abierta hasta las <strong>10:00 am</strong> (hora Colombia).</p>
+      <a href="https://us06web.zoom.us/j/88497381783" target="_blank" rel="noopener noreferrer" class="btn btn-active">
+        Entrar a la sala de tutoría
+      </a>
+    </div>
+
+    <!-- ESTADO: SALA CERRADA -->
+    <div id="room-closed">
+      <div class="badge badge-closed">Próxima sesión semanal</div>
+      <h2>Sala de Tutoría y Coworking</h2>
+      <p class="schedule-text">Todos los lunes de 9:00 a 10:00 am (hora Colombia)</p>
+
+      <div id="exception-banner" class="exception-banner">
+        <div class="exception-title">Aviso de programación</div>
+        <div id="exception-text" class="exception-body"></div>
+      </div>
+
+      <div class="next-date-pill" id="next-date-label">Calculando fecha...</div>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-value" id="cd-days">00</div>
+          <div class="time-label">Días</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="cd-hours">00</div>
+          <div class="time-label">Horas</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="cd-minutes">00</div>
+          <div class="time-label">Min</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="cd-seconds">00</div>
+          <div class="time-label">Seg</div>
+        </div>
+      </div>
+
+      <div class="btn btn-disabled">
+        El botón de acceso se activará al iniciar la sesión
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let scheduleConfig = {
+      cancelledDates: [],
+      customMessage: "No habrá sesión de tutoría este lunes. Retomaremos nuestro horario habitual en la fecha indicada abajo."
+    };
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('config.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.cancelledDates)) {
+            scheduleConfig.cancelledDates = data.cancelledDates;
+          }
+          if (data.customMessage) {
+            scheduleConfig.customMessage = data.customMessage;
+          }
+        }
+      } catch (e) {
+        console.warn('No se pudo cargar config.json, usando horario habitual.');
+      }
+    }
+
+    function getColombiaNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Bogota',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+        hour12: false
+      }).formatToParts(now);
+
+      const map = {};
+      parts.forEach(p => map[p.type] = p.value);
+      return new Date(map.year, map.month - 1, map.day, map.hour, map.minute, map.second);
+    }
+
+    function formatYMD(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatSpanishDate(date) {
+      const formatted = new Intl.DateTimeFormat('es-CO', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      }).format(date);
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
+    function getNextValidSession(now) {
+      const cancelledSet = new Set(scheduleConfig.cancelledDates);
+      let candidate = new Date(now);
+      const day = candidate.getDay();
+      const daysUntilMonday = (1 - day + 7) % 7;
+
+      candidate.setDate(candidate.getDate() + daysUntilMonday);
+      candidate.setHours(9, 0, 0, 0);
+
+      if (daysUntilMonday === 0 && now.getHours() >= 10) {
+        candidate.setDate(candidate.getDate() + 7);
+      }
+
+      let hasException = false;
+      while (cancelledSet.has(formatYMD(candidate))) {
+        hasException = true;
+        candidate.setDate(candidate.getDate() + 7);
+      }
+
+      return { date: candidate, hasException };
+    }
+
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function updateRoom() {
+      const now = getColombiaNow();
+      const todayYMD = formatYMD(now);
+      const isTodayCancelled = scheduleConfig.cancelledDates.includes(todayYMD);
+      const isLiveHour = now.getDay() === 1 && now.getHours() >= 9 && now.getHours() < 10;
+
+      if (isLiveHour && !isTodayCancelled) {
+        document.getElementById('room-open').style.display = 'block';
+        document.getElementById('room-closed').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('room-open').style.display = 'none';
+      document.getElementById('room-closed').style.display = 'block';
+
+      const { date: nextSession, hasException } = getNextValidSession(now);
+      const banner = document.getElementById('exception-banner');
+
+      if (hasException) {
+        banner.style.display = 'block';
+        document.getElementById('exception-text').textContent = scheduleConfig.customMessage;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      document.getElementById('next-date-label').textContent =
+        `Próxima fecha: ${formatSpanishDate(nextSession)} · 9:00 am`;
+
+      const diff = nextSession - now;
+      if (diff > 0) {
+        document.getElementById('cd-days').textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        document.getElementById('cd-hours').textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+        document.getElementById('cd-minutes').textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+        document.getElementById('cd-seconds').textContent = pad(Math.floor((diff / 1000) % 60));
+      }
+    }
+
+    (async function init() {
+      await loadConfig();
+      updateRoom();
+      setInterval(updateRoom, 1000);
+    })();
+  </script>
+</body>
+</html>
